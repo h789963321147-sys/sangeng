@@ -1,0 +1,819 @@
+/* 三更茶的樣式。顏色都在 :root 裡，要換色改那裡就好。 */
+
+/* ---------- 字型 ---------- */
+@font-face {
+  font-family: Zq;
+  src: url('../fonts/zq.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Wk;
+  src: url('../fonts/wk.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ---------- 顏色和基本設定 ---------- */
+:root {
+  --bg: #15212e;
+  --pan: #1a2937;
+  --ink: #eef0e8;
+  --sub: #a9bac4;
+  --line: #ffffff26;
+  --paper: #eee3c9;
+  --pk: #33261f;
+  --red: #c8433f;
+  --tea: #e0a45a;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.8 Wk,
+    'LXGW WenKai TC',
+    'Noto Serif TC',
+    serif;
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+#place,
+blockquote,
+.song,
+.st {
+  font-family: Zq, Wk, serif;
+  font-weight: 400;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--tea);
+  outline-offset: 2px;
+}
+#app {
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  grid-template: minmax(0, 1fr) / minmax(0, 1.35fr) minmax(400px, 1fr);
+}
+
+/* ---------- 左邊的街景 ---------- */
+#stage {
+  position: relative;
+  overflow: hidden;
+  background: #0b1726;
+}
+#stage > svg,
+#sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#sky {
+  pointer-events: none;
+}
+.lit {
+  opacity: 0.9;
+}
+@keyframes sw {
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+.sw {
+  animation: sw 4.6s ease-in-out infinite;
+}
+@keyframes stm {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  35% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+.stm {
+  opacity: 0;
+  animation: stm 3.9s linear infinite;
+}
+@keyframes bl {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+.bl {
+  animation: bl 5.2s infinite;
+}
+@keyframes hd {
+  50% {
+    transform: translateY(1.8px);
+  }
+}
+.hd {
+  animation: hd 4.4s ease-in-out infinite;
+}
+#gw {
+  filter: url(#tg);
+}
+#guest {
+  opacity: 0;
+  transform: translateX(70px);
+  transition:
+    opacity 0.7s,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+#guest.in {
+  opacity: 1;
+  transform: none;
+}
+#guest.out {
+  opacity: 0;
+  transform: translateX(-80px);
+}
+#cupg {
+  transition: opacity 0.4s;
+}
+body:not(.guest) #cupg {
+  opacity: 0;
+}
+
+/* ---------- 街景上的按鈕和地名 ---------- */
+#top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  z-index: 3;
+}
+#top button {
+  background: #0b1726a8;
+  border: 0;
+  border-radius: 3px;
+  min-height: 40px;
+  padding: 2px 13px;
+  font-size: 15px;
+}
+#top button:hover {
+  background: #0b1726e0;
+}
+#ins {
+  position: absolute;
+  right: clamp(14px, 3vw, 40px);
+  top: 70px;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+  text-shadow:
+    0 0 6px #0b1726,
+    0 0 16px #0b1726;
+}
+#place {
+  font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+#when {
+  color: #d9e2e4;
+  font-size: 16px;
+}
+
+/* ---------- 右邊的對話 ---------- */
+#side {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  background: var(--pan);
+  position: relative;
+}
+#talk {
+  overflow-y: auto;
+  padding: 26px clamp(18px, 2.4vw, 36px) 20px;
+  scroll-padding-top: 20px;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+#talk p {
+  margin: 0 0 14px;
+  max-width: 32em;
+  animation: up 0.5s both;
+}
+#talk strong {
+  font-weight: 400;
+  color: var(--tea);
+}
+.say {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-bottom: 2px dashed var(--tea);
+  color: #ffdba6;
+  line-height: 1.5;
+}
+.say:hover {
+  background: #e0a45a2b;
+}
+.say.on {
+  border-bottom-style: solid;
+  background: #e0a45a2e;
+}
+#tip {
+  color: var(--sub);
+  font-size: 15.5px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.me {
+  color: var(--sub);
+  border-left: 3px solid var(--red);
+  padding-left: 12px;
+  font-size: 16px;
+}
+.off {
+  color: var(--sub);
+}
+.tie {
+  animation: up 0.5s both;
+  background: #0f1a25;
+  border-radius: 4px;
+  padding: 16px 14px 12px;
+  margin: 4px 0 18px;
+  max-width: 430px;
+}
+.tie > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+}
+.tie span {
+  text-align: center;
+  z-index: 1;
+}
+.tie i {
+  font-style: normal;
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.tie .th {
+  position: absolute;
+  left: 62px;
+  right: 62px;
+  width: calc(100% - 124px);
+  height: 60px;
+  top: 12px;
+}
+.th path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: th 1.3s 0.25s ease-out forwards;
+}
+@keyframes th {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.tie b {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 58px;
+  text-align: center;
+  font-weight: 400;
+  font-size: 16px;
+  color: #f3b9a8;
+}
+.song {
+  border-left: 2px solid var(--red);
+  padding-left: 18px;
+  margin: 4px 0 18px;
+}
+.song p {
+  font-size: 21px;
+  margin: 0 0 8px !important;
+}
+
+/* ---------- 心裡記著的紙條 ---------- */
+#tray {
+  border-top: 1px solid var(--line);
+  padding: 12px clamp(18px, 2.4vw, 36px) 6px;
+}
+#tray h2 {
+  font: inherit;
+  font-size: 16px;
+  color: var(--sub);
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+}
+#shut {
+  display: none;
+}
+#slips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#slips li {
+  background: var(--paper);
+  color: var(--pk);
+  border-radius: 2px;
+  box-shadow: 0 2px 0 #0004;
+}
+#slips li:nth-child(3n + 1) {
+  transform: rotate(-0.5deg);
+}
+#slips li:nth-child(3n) {
+  transform: rotate(0.6deg);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px) rotate(-5deg);
+  }
+}
+#slips .new {
+  animation: drop 0.5s;
+}
+.st {
+  background: none;
+  border: 0;
+  padding: 6px 12px;
+  min-height: 42px;
+  font-size: 17.5px;
+  text-align: left;
+  line-height: 1.4;
+}
+.st em {
+  font:
+    14px Wk,
+    serif;
+  color: var(--red);
+  margin-left: 8px;
+}
+.sec {
+  border-left: 4px solid var(--red);
+}
+.sel {
+  outline: 2px solid var(--tea);
+}
+#slips li div {
+  display: flex;
+  gap: 6px;
+  padding: 0 8px 8px;
+}
+#slips li div button {
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 2px;
+  min-height: 40px;
+  padding: 2px 14px;
+  font-size: 16px;
+}
+#slips li div .q {
+  background: none;
+  color: #5b4a40;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#slips .none {
+  background: none;
+  color: var(--sub);
+  box-shadow: none;
+  transform: none;
+  font-size: 15.5px;
+}
+
+/* ---------- 下面那一排：茶碗和按鈕 ---------- */
+#bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px clamp(18px, 2.4vw, 36px) 18px;
+}
+#cup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 15.5px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+#cup svg {
+  width: 42px;
+}
+#acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#acts button,
+#title button {
+  border: 1.5px solid var(--line);
+  background: #ffffff12;
+  border-radius: 3px;
+  min-height: 46px;
+  padding: 4px 16px;
+}
+#acts button:hover:not(:disabled) {
+  border-color: var(--tea);
+  background: #ffffff1f;
+}
+#acts button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#acts .main,
+#title .main {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+#acts .main:hover:not(:disabled) {
+  background: #d9554f;
+}
+#acts .q {
+  background: none;
+}
+#acts input {
+  background: #0f1a25;
+  border: 1.5px solid var(--tea);
+  border-radius: 3px;
+  min-height: 46px;
+  width: 9em;
+  padding: 2px 12px;
+}
+@media (min-width: 861px) {
+  #acts .tellb {
+    display: none;
+  }
+}
+
+/* ---------- 提示 ---------- */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  color: var(--pk);
+  padding: 8px 18px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 9;
+  white-space: nowrap;
+}
+#hint.on {
+  opacity: 1;
+}
+.cards {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+h3 {
+  font-size: 21px;
+  margin: 6px 0;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+summary {
+  cursor: pointer;
+  font:
+    19px/1.6 Zq,
+    Wk,
+    serif;
+}
+blockquote {
+  margin: 6px 0;
+  color: var(--tea);
+  font-size: 18px;
+}
+details p {
+  margin: 0 0 4px !important;
+  font-size: 16px;
+}
+cite {
+  font-style: normal;
+  color: var(--sub);
+  font-size: 14.5px;
+}
+
+/* ---------- 彈出來的視窗：街坊圖、見聞、關於 ---------- */
+dialog {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background: var(--pan);
+  border-radius: 4px;
+  width: min(960px, 95vw);
+  max-height: 92vh;
+}
+dialog::backdrop {
+  background: #070d14d0;
+}
+dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--pan);
+  z-index: 2;
+}
+dialog h2 {
+  margin: 0;
+  font-size: 27px;
+}
+.x {
+  background: none;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  min-height: 42px;
+  padding: 0 16px;
+}
+.in {
+  padding: 10px 20px 24px;
+}
+.in p {
+  max-width: 40em;
+}
+#webd {
+  overflow: auto;
+}
+#map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 66vh;
+}
+#map path[data-e] {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+#map text {
+  fill: var(--ink);
+  font-size: 17px;
+  paint-order: stroke;
+  stroke: var(--pan);
+  stroke-width: 5px;
+}
+.nd {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.nd:focus {
+  outline: none;
+}
+.nd:focus-visible text {
+  fill: var(--tea);
+}
+.lone {
+  opacity: 0.5;
+}
+.dim {
+  opacity: 0.14 !important;
+}
+#cap {
+  padding: 0 20px 18px;
+  min-height: 118px;
+}
+#cap p {
+  margin: 2px 0;
+  color: var(--sub);
+}
+#cap h3 small {
+  font: 15px Wk;
+  color: var(--sub);
+  margin-left: 10px;
+}
+#cards {
+  columns: 2 320px;
+  column-gap: 28px;
+}
+#cards details {
+  break-inside: avoid;
+}
+
+/* ---------- 首頁 ---------- */
+#title {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 9vh clamp(22px, 7vw, 110px) 7vh;
+  background: linear-gradient(90deg, #0b1726e8, #0b172670 55%, #0b172600);
+}
+#title h1 {
+  writing-mode: vertical-rl;
+  font-size: clamp(68px, 13vh, 132px);
+  line-height: 1;
+  letter-spacing: 0.1em;
+  margin: 0 0 auto;
+  align-self: flex-start;
+}
+#title p {
+  max-width: 21em;
+  font-size: 19px;
+  margin: 16px 0;
+}
+#title div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#title button {
+  font-size: 20px;
+  padding: 6px 26px;
+  min-height: 52px;
+}
+#title .by {
+  font-size: 15.5px;
+  color: var(--sub);
+  margin: 16px 0 0;
+}
+#title .mini {
+  font-size: 15.5px;
+  min-height: 40px;
+  padding: 0 12px;
+}
+#aboutd a {
+  color: var(--tea);
+}
+.front #title {
+  display: flex;
+}
+.front #app {
+  grid-template-columns: 1fr 0;
+}
+.front #side,
+.front #ins,
+.front #top {
+  display: none;
+}
+.front #guest {
+  opacity: 1;
+  transform: translateX(130px);
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 860px) {
+  body {
+    font-size: 16.5px;
+  }
+  #app {
+    grid-template: minmax(210px, 37svh) minmax(0, 1fr) / 1fr;
+  }
+  #top {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  #top button {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  #ins {
+    top: 58px;
+    right: 12px;
+  }
+  #place {
+    font-size: 29px;
+  }
+  #talk {
+    padding: 16px 18px 10px;
+  }
+  #talk p {
+    margin-bottom: 11px;
+  }
+  #bar {
+    padding: 8px 14px 12px;
+  }
+  #cup {
+    width: auto;
+    font-size: 14.5px;
+  }
+  #acts {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+  #acts button {
+    padding: 4px 12px;
+    font-size: 16px;
+  }
+  #tray {
+    display: none;
+    position: absolute;
+    inset: auto 0 0;
+    background: var(--pan);
+    z-index: 5;
+    padding: 14px 16px 18px;
+    box-shadow: 0 -8px 30px #0009;
+    max-height: 100%;
+    overflow: auto;
+  }
+  .open #tray {
+    display: block;
+  }
+  #shut {
+    display: block;
+    background: none;
+    border: 0;
+    color: var(--tea);
+    font-size: 16px;
+    min-height: 40px;
+    margin: -8px 0;
+  }
+  .front #app {
+    grid-template: 1fr 0/1fr;
+  }
+  .front #guest {
+    transform: translate(40px, 0);
+  }
+  #title {
+    background: linear-gradient(#0b172640, #0b1726f0 78%);
+    padding-top: 7vh;
+  }
+  #map svg {
+    max-height: none;
+  }
+  #cap {
+    position: sticky;
+    bottom: 0;
+    background: var(--pan);
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  #map text {
+    font-size: 21px;
+  }
+}
+
+/* ---------- 系統設定要求減少動畫時 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .stm {
+    opacity: 0.25;
+  }
+  .th path {
+    stroke-dashoffset: 0;
+  }
+}
