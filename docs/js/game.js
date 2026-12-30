@@ -293,11 +293,11 @@ function plan() {
       q.push(newFolk());
     }
   }
-  const out = shuf(q);
-  if (song) {
-    out.push('qiu');
+  if (!song) {
+    return shuf(q);
   }
-  return out;
+  // 唱歌那一晚秋娘最後才來，前面就不要再排她
+  return [...shuf(q.filter((k) => k !== 'qiu')), 'qiu'];
 }
 
 // ---------- 畫面 ----------
