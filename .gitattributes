@@ -1,3 +1,7 @@
 * text=auto eol=lf
 *.woff2 binary
 *.jpg binary
+
+# docs/ 是網站本體，不是說明文件，語言統計要算進去
+docs/** linguist-documentation=false
+docs/js/zh.js linguist-generated
